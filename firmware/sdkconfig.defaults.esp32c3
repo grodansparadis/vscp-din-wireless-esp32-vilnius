@@ -1,0 +1,3 @@
+# ESP32-C3: GPIO20/21 (UART0) are the CAN RX/TX pins, so the console
+# (log output) is on the USB serial/JTAG port only.
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y

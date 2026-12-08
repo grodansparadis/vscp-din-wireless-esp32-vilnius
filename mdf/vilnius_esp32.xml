@@ -1,0 +1,2483 @@
+<?xml version = "1.0" encoding = "UTF-8" ?>
+<!-- Vilnius A/D module for the ESP32 (CAN or Wi-Fi). Ake Hedman, the VSCP project -->
+<vscp>
+<module>
+    <name>Vilnius A/D module (ESP32)</name>
+    <level>1</level>
+    <model>ESP32-S3</model>
+    <version>1</version>
+    <changed>2026-12-08</changed>
+    <description lang="en">
+        Four A/D channels for 0-5 V (0-10 V on the A input) and two digital
+        I/O channels that can be inputs or outputs. The A/D channels can be
+        reported periodically as A/D values or as measurements (k * voltage + m)
+        in any unit, and have low and high alarms. ESP32 version of the
+        CAN4VSCP Vilnius, with the same registers, events and decision matrix.
+        It works as a Level I node on a CAN4VSCP bus or as a Level II node over
+        Wi-Fi (VSCP link protocol, UDP, multicast and MQTT). The transport is
+        set in register 81 on page 0.
+    </description>
+    <infourl>https://github.com/grodansparadis/vscp-din-wireless-esp32-vilnius</infourl>
+    <buffersize>8</buffersize>
+    <manufacturer>
+        <name>Grodans Paradis AB</name>
+        <address>
+            <street>Brattbergavägen 17</street>
+            <city>Los</city>
+            <postcode>82770</postcode>
+            <country>Sweden</country>
+        </address>
+        <telephone>
+            <number>+46 8 40011835 </number>
+            <description lang="en" >Main Reception</description>
+        </telephone>
+        <email>
+            <address>support@grodansparadis.com</address>
+            <description>Support email</description>
+        </email>
+        <email>
+            <address>sales@grodansparadis.com</address>
+            <description>Sales inquires email</description>
+        </email>
+        <email>
+            <address>info@grodansparadis.com</address>
+            <description>General email</description>
+        </email>
+        <web>
+            <address>http://www.grodansparadis.com</address>
+            <description>Main web site</description>
+        </web>
+    </manufacturer>
+
+    <!-- Picture of device -->
+    <picture path="https://raw.githubusercontent.com/grodansparadis/vscp-din-wireless-esp32-vilnius/main/docs/images/vilnius2_small.png"
+        format="png" >
+        <description lang="en" >
+        Picture of the Vilnius module (CAN4VSCP version).
+        </description>
+    </picture>
+
+    <!-- Firmware for the device: built with ESP-IDF and flashed over USB/serial -->
+    <files>
+    </files>
+
+    <!-- Full documentation for the device -->
+    <manual path="https://grodansparadis.github.io/vscp-din-wireless-esp32-vilnius/"
+        lang="en"
+        format="html">
+        <description lang="en" >
+        Manual for the Vilnius A/D module for the ESP32.
+        </description>
+    </manual>
+
+    <!-- No VSCP bootloader -->
+    <boot>
+        <algorithm>255</algorithm>
+        <blocksize>0</blocksize>
+        <blockcount>0</blockcount>
+    </boot>
+
+    <registers>
+
+        <!-- ============================ Page 0 ============================ -->
+
+        <reg page="0" offset="0" default="0" bgcolor="0xfff3d4">
+            <name lang="en">Zone</name>
+            <description lang="en">
+            Zone this module belongs to. Checked by decision matrix rows with the
+            zone flag and by Sync.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="1" default="0" bgcolor="0xfff3d4">
+            <name lang="en">Subzone</name>
+            <description lang="en">
+            Subzone this module belongs to. Checked by decision matrix rows with
+            the subzone flag and by Sync.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="2" default="1" bgcolor="0xfff3d4">
+            <name lang="en">Zone A/D channel 0</name>
+            <description lang="en">
+            Zone for A/D channel 0. Sent in byte 1 of its alarm events.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="3" default="1" bgcolor="0xfff3d4">
+            <name lang="en">Subzone A/D channel 0</name>
+            <description lang="en">
+            Subzone for A/D channel 0. Sent in byte 2 of its alarm events.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="4" default="2" bgcolor="0xfff3d4">
+            <name lang="en">Zone A/D channel 1</name>
+            <description lang="en">
+            Zone for A/D channel 1. Sent in byte 1 of its alarm events.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="5" default="2" bgcolor="0xfff3d4">
+            <name lang="en">Subzone A/D channel 1</name>
+            <description lang="en">
+            Subzone for A/D channel 1. Sent in byte 2 of its alarm events.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="6" default="3" bgcolor="0xfff3d4">
+            <name lang="en">Zone A/D channel 2</name>
+            <description lang="en">
+            Zone for A/D channel 2. Sent in byte 1 of its alarm events.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="7" default="3" bgcolor="0xfff3d4">
+            <name lang="en">Subzone A/D channel 2</name>
+            <description lang="en">
+            Subzone for A/D channel 2. Sent in byte 2 of its alarm events.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="8" default="4" bgcolor="0xfff3d4">
+            <name lang="en">Zone A/D channel 3</name>
+            <description lang="en">
+            Zone for A/D channel 3. Sent in byte 1 of its alarm events.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="9" default="4" bgcolor="0xfff3d4">
+            <name lang="en">Subzone A/D channel 3</name>
+            <description lang="en">
+            Subzone for A/D channel 3. Sent in byte 2 of its alarm events.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="10" default="5" bgcolor="0xfff3d4">
+            <name lang="en">Zone I/O channel 0</name>
+            <description lang="en">
+            Zone for I/O channel 0. Sent in byte 1 of its On/Off events.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="11" default="5" bgcolor="0xfff3d4">
+            <name lang="en">Subzone I/O channel 0</name>
+            <description lang="en">
+            Subzone for I/O channel 0. Sent in byte 2 of its On/Off events.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="12" default="6" bgcolor="0xfff3d4">
+            <name lang="en">Zone I/O channel 1</name>
+            <description lang="en">
+            Zone for I/O channel 1. Sent in byte 1 of its On/Off events.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="13" default="6" bgcolor="0xfff3d4">
+            <name lang="en">Subzone I/O channel 1</name>
+            <description lang="en">
+            Subzone for I/O channel 1. Sent in byte 2 of its On/Off events.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="14" default="0" bgcolor="0xE5FFCC">
+            <name lang="en">Module control</name>
+            <description lang="en">
+            Reserved. Saved but not used.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="15" default="0" bgcolor="0xE5FFCC">
+            <name lang="en">A/D channel 0 control register</name>
+            <description lang="en">
+            Control register for A/D channel 0.
+            Bit 0 - Reserved.
+            Bit 1 - Enable the low alarm.
+            Bit 2 - Enable the high alarm.
+            Bit 3 - The A input is used: the reading is doubled.
+            Bit 4-7 - Reserved.
+            </description>
+            <access>rw</access>
+            <bit pos="1" default="0">
+                <name lang="en">Low alarm</name>
+                <description lang="en">Enable the low alarm.</description>
+            </bit>
+            <bit pos="2" default="0">
+                <name lang="en">High alarm</name>
+                <description lang="en">Enable the high alarm.</description>
+            </bit>
+            <bit pos="3" default="0">
+                <name lang="en">A input is used</name>
+                <description lang="en">The real voltage is double the reading (0-10 V input).</description>
+            </bit>
+        </reg>
+
+        <reg page="0" offset="16" default="0" bgcolor="0xE5FFCC">
+            <name lang="en">A/D channel 1 control register</name>
+            <description lang="en">
+            Control register for A/D channel 1.
+            Bit 0 - Reserved.
+            Bit 1 - Enable the low alarm.
+            Bit 2 - Enable the high alarm.
+            Bit 3 - The A input is used: the reading is doubled.
+            Bit 4-7 - Reserved.
+            </description>
+            <access>rw</access>
+            <bit pos="1" default="0">
+                <name lang="en">Low alarm</name>
+                <description lang="en">Enable the low alarm.</description>
+            </bit>
+            <bit pos="2" default="0">
+                <name lang="en">High alarm</name>
+                <description lang="en">Enable the high alarm.</description>
+            </bit>
+            <bit pos="3" default="0">
+                <name lang="en">A input is used</name>
+                <description lang="en">The real voltage is double the reading (0-10 V input).</description>
+            </bit>
+        </reg>
+
+        <reg page="0" offset="17" default="0" bgcolor="0xE5FFCC">
+            <name lang="en">A/D channel 2 control register</name>
+            <description lang="en">
+            Control register for A/D channel 2.
+            Bit 0 - Reserved.
+            Bit 1 - Enable the low alarm.
+            Bit 2 - Enable the high alarm.
+            Bit 3 - The A input is used: the reading is doubled.
+            Bit 4-7 - Reserved.
+            </description>
+            <access>rw</access>
+            <bit pos="1" default="0">
+                <name lang="en">Low alarm</name>
+                <description lang="en">Enable the low alarm.</description>
+            </bit>
+            <bit pos="2" default="0">
+                <name lang="en">High alarm</name>
+                <description lang="en">Enable the high alarm.</description>
+            </bit>
+            <bit pos="3" default="0">
+                <name lang="en">A input is used</name>
+                <description lang="en">The real voltage is double the reading (0-10 V input).</description>
+            </bit>
+        </reg>
+
+        <reg page="0" offset="18" default="0" bgcolor="0xE5FFCC">
+            <name lang="en">A/D channel 3 control register</name>
+            <description lang="en">
+            Control register for A/D channel 3.
+            Bit 0 - Reserved.
+            Bit 1 - Enable the low alarm.
+            Bit 2 - Enable the high alarm.
+            Bit 3 - The A input is used: the reading is doubled.
+            Bit 4-7 - Reserved.
+            </description>
+            <access>rw</access>
+            <bit pos="1" default="0">
+                <name lang="en">Low alarm</name>
+                <description lang="en">Enable the low alarm.</description>
+            </bit>
+            <bit pos="2" default="0">
+                <name lang="en">High alarm</name>
+                <description lang="en">Enable the high alarm.</description>
+            </bit>
+            <bit pos="3" default="0">
+                <name lang="en">A input is used</name>
+                <description lang="en">The real voltage is double the reading (0-10 V input).</description>
+            </bit>
+        </reg>
+
+        <reg page="0" offset="19" bgcolor="0xE0E0FF">
+            <name lang="en">A/D value channel 0 (MSB)</name>
+            <description lang="en">
+            A/D value for channel 0. 0-1023 for 0-5 V, 0-2046 with the A input. Read only.
+            Most significant byte.
+            </description>
+            <access>r</access>
+        </reg>
+
+        <reg page="0" offset="20" bgcolor="0xE0E0FF">
+            <name lang="en">A/D value channel 0 (LSB)</name>
+            <description lang="en">
+            A/D value for channel 0. 0-1023 for 0-5 V, 0-2046 with the A input. Read only.
+            Least significant byte.
+            </description>
+            <access>r</access>
+        </reg>
+
+        <reg page="0" offset="21" bgcolor="0xE0E0FF">
+            <name lang="en">A/D value channel 1 (MSB)</name>
+            <description lang="en">
+            A/D value for channel 1. 0-1023 for 0-5 V, 0-2046 with the A input. Read only.
+            Most significant byte.
+            </description>
+            <access>r</access>
+        </reg>
+
+        <reg page="0" offset="22" bgcolor="0xE0E0FF">
+            <name lang="en">A/D value channel 1 (LSB)</name>
+            <description lang="en">
+            A/D value for channel 1. 0-1023 for 0-5 V, 0-2046 with the A input. Read only.
+            Least significant byte.
+            </description>
+            <access>r</access>
+        </reg>
+
+        <reg page="0" offset="23" bgcolor="0xE0E0FF">
+            <name lang="en">A/D value channel 2 (MSB)</name>
+            <description lang="en">
+            A/D value for channel 2. 0-1023 for 0-5 V, 0-2046 with the A input. Read only.
+            Most significant byte.
+            </description>
+            <access>r</access>
+        </reg>
+
+        <reg page="0" offset="24" bgcolor="0xE0E0FF">
+            <name lang="en">A/D value channel 2 (LSB)</name>
+            <description lang="en">
+            A/D value for channel 2. 0-1023 for 0-5 V, 0-2046 with the A input. Read only.
+            Least significant byte.
+            </description>
+            <access>r</access>
+        </reg>
+
+        <reg page="0" offset="25" bgcolor="0xE0E0FF">
+            <name lang="en">A/D value channel 3 (MSB)</name>
+            <description lang="en">
+            A/D value for channel 3. 0-1023 for 0-5 V, 0-2046 with the A input. Read only.
+            Most significant byte.
+            </description>
+            <access>r</access>
+        </reg>
+
+        <reg page="0" offset="26" bgcolor="0xE0E0FF">
+            <name lang="en">A/D value channel 3 (LSB)</name>
+            <description lang="en">
+            A/D value for channel 3. 0-1023 for 0-5 V, 0-2046 with the A input. Read only.
+            Least significant byte.
+            </description>
+            <access>r</access>
+        </reg>
+
+        <reg page="0" offset="27" default="0" bgcolor="0xFFE5CC">
+            <name lang="en">A/D report interval channel 0 (MSB)</name>
+            <description lang="en">
+            Interval in milliseconds between CLASS1.DATA, A/D value events for
+            channel 0. 0 = off.
+            Most significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="28" default="0" bgcolor="0xFFE5CC">
+            <name lang="en">A/D report interval channel 0 (LSB)</name>
+            <description lang="en">
+            Interval in milliseconds between CLASS1.DATA, A/D value events for
+            channel 0. 0 = off.
+            Least significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="29" default="0" bgcolor="0xFFE5CC">
+            <name lang="en">A/D report interval channel 1 (MSB)</name>
+            <description lang="en">
+            Interval in milliseconds between CLASS1.DATA, A/D value events for
+            channel 1. 0 = off.
+            Most significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="30" default="0" bgcolor="0xFFE5CC">
+            <name lang="en">A/D report interval channel 1 (LSB)</name>
+            <description lang="en">
+            Interval in milliseconds between CLASS1.DATA, A/D value events for
+            channel 1. 0 = off.
+            Least significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="31" default="0" bgcolor="0xFFE5CC">
+            <name lang="en">A/D report interval channel 2 (MSB)</name>
+            <description lang="en">
+            Interval in milliseconds between CLASS1.DATA, A/D value events for
+            channel 2. 0 = off.
+            Most significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="32" default="0" bgcolor="0xFFE5CC">
+            <name lang="en">A/D report interval channel 2 (LSB)</name>
+            <description lang="en">
+            Interval in milliseconds between CLASS1.DATA, A/D value events for
+            channel 2. 0 = off.
+            Least significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="33" default="0" bgcolor="0xFFE5CC">
+            <name lang="en">A/D report interval channel 3 (MSB)</name>
+            <description lang="en">
+            Interval in milliseconds between CLASS1.DATA, A/D value events for
+            channel 3. 0 = off.
+            Most significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="34" default="0" bgcolor="0xFFE5CC">
+            <name lang="en">A/D report interval channel 3 (LSB)</name>
+            <description lang="en">
+            Interval in milliseconds between CLASS1.DATA, A/D value events for
+            channel 3. 0 = off.
+            Least significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="35" default="0" bgcolor="0xFFD8D8">
+            <name lang="en">Low alarm set point channel 0 (MSB)</name>
+            <description lang="en">
+            A low alarm is sent when the A/D value of channel 0 goes below this value.
+            Most significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="36" default="0" bgcolor="0xFFD8D8">
+            <name lang="en">Low alarm set point channel 0 (LSB)</name>
+            <description lang="en">
+            A low alarm is sent when the A/D value of channel 0 goes below this value.
+            Least significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="37" default="0" bgcolor="0xFFD8D8">
+            <name lang="en">Low alarm set point channel 1 (MSB)</name>
+            <description lang="en">
+            A low alarm is sent when the A/D value of channel 1 goes below this value.
+            Most significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="38" default="0" bgcolor="0xFFD8D8">
+            <name lang="en">Low alarm set point channel 1 (LSB)</name>
+            <description lang="en">
+            A low alarm is sent when the A/D value of channel 1 goes below this value.
+            Least significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="39" default="0" bgcolor="0xFFD8D8">
+            <name lang="en">Low alarm set point channel 2 (MSB)</name>
+            <description lang="en">
+            A low alarm is sent when the A/D value of channel 2 goes below this value.
+            Most significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="40" default="0" bgcolor="0xFFD8D8">
+            <name lang="en">Low alarm set point channel 2 (LSB)</name>
+            <description lang="en">
+            A low alarm is sent when the A/D value of channel 2 goes below this value.
+            Least significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="41" default="0" bgcolor="0xFFD8D8">
+            <name lang="en">Low alarm set point channel 3 (MSB)</name>
+            <description lang="en">
+            A low alarm is sent when the A/D value of channel 3 goes below this value.
+            Most significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="42" default="0" bgcolor="0xFFD8D8">
+            <name lang="en">Low alarm set point channel 3 (LSB)</name>
+            <description lang="en">
+            A low alarm is sent when the A/D value of channel 3 goes below this value.
+            Least significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="43" default="0" bgcolor="0xFFD8D8">
+            <name lang="en">High alarm set point channel 0 (MSB)</name>
+            <description lang="en">
+            A high alarm is sent when the A/D value of channel 0 goes above this value.
+            Most significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="44" default="0" bgcolor="0xFFD8D8">
+            <name lang="en">High alarm set point channel 0 (LSB)</name>
+            <description lang="en">
+            A high alarm is sent when the A/D value of channel 0 goes above this value.
+            Least significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="45" default="0" bgcolor="0xFFD8D8">
+            <name lang="en">High alarm set point channel 1 (MSB)</name>
+            <description lang="en">
+            A high alarm is sent when the A/D value of channel 1 goes above this value.
+            Most significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="46" default="0" bgcolor="0xFFD8D8">
+            <name lang="en">High alarm set point channel 1 (LSB)</name>
+            <description lang="en">
+            A high alarm is sent when the A/D value of channel 1 goes above this value.
+            Least significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="47" default="0" bgcolor="0xFFD8D8">
+            <name lang="en">High alarm set point channel 2 (MSB)</name>
+            <description lang="en">
+            A high alarm is sent when the A/D value of channel 2 goes above this value.
+            Most significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="48" default="0" bgcolor="0xFFD8D8">
+            <name lang="en">High alarm set point channel 2 (LSB)</name>
+            <description lang="en">
+            A high alarm is sent when the A/D value of channel 2 goes above this value.
+            Least significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="49" default="0" bgcolor="0xFFD8D8">
+            <name lang="en">High alarm set point channel 3 (MSB)</name>
+            <description lang="en">
+            A high alarm is sent when the A/D value of channel 3 goes above this value.
+            Most significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="50" default="0" bgcolor="0xFFD8D8">
+            <name lang="en">High alarm set point channel 3 (LSB)</name>
+            <description lang="en">
+            A high alarm is sent when the A/D value of channel 3 goes above this value.
+            Least significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="51" default="200" bgcolor="0xFFD8D8">
+            <name lang="en">Hysteresis channel 0</name>
+            <description lang="en">
+            Alarm hysteresis for channel 0, in A/D steps. A low alarm is released over
+            the set point + the hysteresis, a high alarm under the set point - the hysteresis.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="52" default="200" bgcolor="0xFFD8D8">
+            <name lang="en">Hysteresis channel 1</name>
+            <description lang="en">
+            Alarm hysteresis for channel 1, in A/D steps. A low alarm is released over
+            the set point + the hysteresis, a high alarm under the set point - the hysteresis.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="53" default="200" bgcolor="0xFFD8D8">
+            <name lang="en">Hysteresis channel 2</name>
+            <description lang="en">
+            Alarm hysteresis for channel 2, in A/D steps. A low alarm is released over
+            the set point + the hysteresis, a high alarm under the set point - the hysteresis.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="54" default="200" bgcolor="0xFFD8D8">
+            <name lang="en">Hysteresis channel 3</name>
+            <description lang="en">
+            Alarm hysteresis for channel 3, in A/D steps. A low alarm is released over
+            the set point + the hysteresis, a high alarm under the set point - the hysteresis.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="55" default="0" bgcolor="0xFFE5CC">
+            <name lang="en">Measurement report interval channel 0 (MSB)</name>
+            <description lang="en">
+            Interval in milliseconds between measurement events for channel 0.
+            0 = off. The event is set on page 1.
+            Most significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="56" default="0" bgcolor="0xFFE5CC">
+            <name lang="en">Measurement report interval channel 0 (LSB)</name>
+            <description lang="en">
+            Interval in milliseconds between measurement events for channel 0.
+            0 = off. The event is set on page 1.
+            Least significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="57" default="0" bgcolor="0xFFE5CC">
+            <name lang="en">Measurement report interval channel 1 (MSB)</name>
+            <description lang="en">
+            Interval in milliseconds between measurement events for channel 1.
+            0 = off. The event is set on page 1.
+            Most significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="58" default="0" bgcolor="0xFFE5CC">
+            <name lang="en">Measurement report interval channel 1 (LSB)</name>
+            <description lang="en">
+            Interval in milliseconds between measurement events for channel 1.
+            0 = off. The event is set on page 1.
+            Least significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="59" default="0" bgcolor="0xFFE5CC">
+            <name lang="en">Measurement report interval channel 2 (MSB)</name>
+            <description lang="en">
+            Interval in milliseconds between measurement events for channel 2.
+            0 = off. The event is set on page 1.
+            Most significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="60" default="0" bgcolor="0xFFE5CC">
+            <name lang="en">Measurement report interval channel 2 (LSB)</name>
+            <description lang="en">
+            Interval in milliseconds between measurement events for channel 2.
+            0 = off. The event is set on page 1.
+            Least significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="61" default="0" bgcolor="0xFFE5CC">
+            <name lang="en">Measurement report interval channel 3 (MSB)</name>
+            <description lang="en">
+            Interval in milliseconds between measurement events for channel 3.
+            0 = off. The event is set on page 1.
+            Most significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="62" default="0" bgcolor="0xFFE5CC">
+            <name lang="en">Measurement report interval channel 3 (LSB)</name>
+            <description lang="en">
+            Interval in milliseconds between measurement events for channel 3.
+            0 = off. The event is set on page 1.
+            Least significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="63" default="255" bgcolor="0xF0F0F0">
+            <name lang="en">Lowest A/D value channel 0 (MSB)</name>
+            <description lang="en">
+            Lowest A/D value read on channel 0. Write 0xFFFF to start over.
+            Most significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="64" default="255" bgcolor="0xF0F0F0">
+            <name lang="en">Lowest A/D value channel 0 (LSB)</name>
+            <description lang="en">
+            Lowest A/D value read on channel 0. Write 0xFFFF to start over.
+            Least significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="65" default="255" bgcolor="0xF0F0F0">
+            <name lang="en">Lowest A/D value channel 1 (MSB)</name>
+            <description lang="en">
+            Lowest A/D value read on channel 1. Write 0xFFFF to start over.
+            Most significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="66" default="255" bgcolor="0xF0F0F0">
+            <name lang="en">Lowest A/D value channel 1 (LSB)</name>
+            <description lang="en">
+            Lowest A/D value read on channel 1. Write 0xFFFF to start over.
+            Least significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="67" default="255" bgcolor="0xF0F0F0">
+            <name lang="en">Lowest A/D value channel 2 (MSB)</name>
+            <description lang="en">
+            Lowest A/D value read on channel 2. Write 0xFFFF to start over.
+            Most significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="68" default="255" bgcolor="0xF0F0F0">
+            <name lang="en">Lowest A/D value channel 2 (LSB)</name>
+            <description lang="en">
+            Lowest A/D value read on channel 2. Write 0xFFFF to start over.
+            Least significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="69" default="255" bgcolor="0xF0F0F0">
+            <name lang="en">Lowest A/D value channel 3 (MSB)</name>
+            <description lang="en">
+            Lowest A/D value read on channel 3. Write 0xFFFF to start over.
+            Most significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="70" default="255" bgcolor="0xF0F0F0">
+            <name lang="en">Lowest A/D value channel 3 (LSB)</name>
+            <description lang="en">
+            Lowest A/D value read on channel 3. Write 0xFFFF to start over.
+            Least significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="71" default="0" bgcolor="0xF0F0F0">
+            <name lang="en">Highest A/D value channel 0 (MSB)</name>
+            <description lang="en">
+            Highest A/D value read on channel 0. Write 0 to start over.
+            Most significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="72" default="0" bgcolor="0xF0F0F0">
+            <name lang="en">Highest A/D value channel 0 (LSB)</name>
+            <description lang="en">
+            Highest A/D value read on channel 0. Write 0 to start over.
+            Least significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="73" default="0" bgcolor="0xF0F0F0">
+            <name lang="en">Highest A/D value channel 1 (MSB)</name>
+            <description lang="en">
+            Highest A/D value read on channel 1. Write 0 to start over.
+            Most significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="74" default="0" bgcolor="0xF0F0F0">
+            <name lang="en">Highest A/D value channel 1 (LSB)</name>
+            <description lang="en">
+            Highest A/D value read on channel 1. Write 0 to start over.
+            Least significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="75" default="0" bgcolor="0xF0F0F0">
+            <name lang="en">Highest A/D value channel 2 (MSB)</name>
+            <description lang="en">
+            Highest A/D value read on channel 2. Write 0 to start over.
+            Most significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="76" default="0" bgcolor="0xF0F0F0">
+            <name lang="en">Highest A/D value channel 2 (LSB)</name>
+            <description lang="en">
+            Highest A/D value read on channel 2. Write 0 to start over.
+            Least significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="77" default="0" bgcolor="0xF0F0F0">
+            <name lang="en">Highest A/D value channel 3 (MSB)</name>
+            <description lang="en">
+            Highest A/D value read on channel 3. Write 0 to start over.
+            Most significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="78" default="0" bgcolor="0xF0F0F0">
+            <name lang="en">Highest A/D value channel 3 (LSB)</name>
+            <description lang="en">
+            Highest A/D value read on channel 3. Write 0 to start over.
+            Least significant byte.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="0" offset="79" default="0" bgcolor="0xd4f3ff">
+            <name lang="en">I/O control</name>
+            <description lang="en">
+            I/O channel settings. Saved, and the directions are set from it at start.
+            Bit 0 - I/O 0 direction: 0 = output, 1 = input.
+            Bit 1 - I/O 1 direction: 0 = output, 1 = input.
+            Bit 2-3 - Reserved.
+            Bit 4 - Send an event when input I/O 0 changes.
+            Bit 5 - Send an event when input I/O 1 changes.
+            Bit 6 - I/O 0: send TurnOn/TurnOff instead of On/Off.
+            Bit 7 - I/O 1: send TurnOn/TurnOff instead of On/Off.
+            </description>
+            <access>rw</access>
+            <bit pos="0" default="0">
+                <name lang="en">I/O 0 is an input</name>
+                <description lang="en">0 = output, 1 = input.</description>
+            </bit>
+            <bit pos="1" default="0">
+                <name lang="en">I/O 1 is an input</name>
+                <description lang="en">0 = output, 1 = input.</description>
+            </bit>
+            <bit pos="4" default="0">
+                <name lang="en">Events for I/O 0</name>
+                <description lang="en">Send On/Off (or TurnOn/TurnOff) when input I/O 0 changes.</description>
+            </bit>
+            <bit pos="5" default="0">
+                <name lang="en">Events for I/O 1</name>
+                <description lang="en">Send On/Off (or TurnOn/TurnOff) when input I/O 1 changes.</description>
+            </bit>
+            <bit pos="6" default="0">
+                <name lang="en">TurnOn/TurnOff for I/O 0</name>
+                <description lang="en">Send CLASS1.CONTROL, TurnOn/TurnOff instead of CLASS1.INFORMATION, On/Off.</description>
+            </bit>
+            <bit pos="7" default="0">
+                <name lang="en">TurnOn/TurnOff for I/O 1</name>
+                <description lang="en">Send CLASS1.CONTROL, TurnOn/TurnOff instead of CLASS1.INFORMATION, On/Off.</description>
+            </bit>
+        </reg>
+
+        <reg page="0" offset="80" default="0" bgcolor="0xd4f3ff">
+            <name lang="en">I/O state</name>
+            <description lang="en">
+            Bit 0 - I/O 0, bit 1 - I/O 1. Read: the level of an input or the value of
+            an output. Write: set the outputs (1 = high). Not saved.
+            </description>
+            <access>rw</access>
+            <bit pos="0" default="0">
+                <name lang="en">I/O 0</name>
+                <description lang="en">State of I/O channel 0.</description>
+            </bit>
+            <bit pos="1" default="0">
+                <name lang="en">I/O 1</name>
+                <description lang="en">State of I/O channel 1.</description>
+            </bit>
+        </reg>
+
+        <reg page="0" offset="81" default="0" bgcolor="0xd4f3ff">
+            <name lang="en">Transport</name>
+            <description lang="en">
+            Transport the module uses (ESP32). Used after the next restart.
+            0 - CAN (CAN4VSCP, Level I).
+            1 - Wi-Fi (Level II: link protocol, UDP, multicast, MQTT).
+            Can also be changed by holding the init button for ten seconds.
+            </description>
+            <access>rw</access>
+            <valuelist>
+                <item value="0">
+                    <name lang="en">CAN</name>
+                    <description lang="en">CAN4VSCP bus, VSCP Level I</description>
+                </item>
+                <item value="1">
+                    <name lang="en">Wi-Fi</name>
+                    <description lang="en">Wi-Fi, VSCP Level II</description>
+                </item>
+            </valuelist>
+        </reg>
+
+        <!-- ============================ Page 1 ============================ -->
+
+        <reg page="1" offset="0" default="0" bgcolor="0xD8F2F5">
+            <name lang="en">Measurement event setting channel 0</name>
+            <description lang="en">
+            Settings for the measurement event of channel 0.
+            Bit 3-4 - Unit, put in the data coding byte.
+            Bit 6 - Bit 8 of the event class (class 256-511).
+            Other bits reserved.
+            </description>
+            <access>rw</access>
+            <bit pos="3" width="2" default="0">
+                <name lang="en">Unit</name>
+                <description lang="en">Unit for the measurement (0-3).</description>
+            </bit>
+            <bit pos="6" default="0">
+                <name lang="en">Class bit 8</name>
+                <description lang="en">Add 256 to the event class.</description>
+            </bit>
+        </reg>
+
+        <reg page="1" offset="1" default="10" bgcolor="0xD8F2F5">
+            <name lang="en">Measurement event class channel 0</name>
+            <description lang="en">
+            Low eight bits of the class of the measurement event of channel 0.
+            Default 10, CLASS1.MEASUREMENT.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="2" default="16" bgcolor="0xD8F2F5">
+            <name lang="en">Measurement event type channel 0</name>
+            <description lang="en">
+            Type of the measurement event of channel 0.
+            Default 16, Electrical potential.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="3" default="0" bgcolor="0xD8F2F5">
+            <name lang="en">Measurement event setting channel 1</name>
+            <description lang="en">
+            Settings for the measurement event of channel 1.
+            Bit 3-4 - Unit, put in the data coding byte.
+            Bit 6 - Bit 8 of the event class (class 256-511).
+            Other bits reserved.
+            </description>
+            <access>rw</access>
+            <bit pos="3" width="2" default="0">
+                <name lang="en">Unit</name>
+                <description lang="en">Unit for the measurement (0-3).</description>
+            </bit>
+            <bit pos="6" default="0">
+                <name lang="en">Class bit 8</name>
+                <description lang="en">Add 256 to the event class.</description>
+            </bit>
+        </reg>
+
+        <reg page="1" offset="4" default="10" bgcolor="0xD8F2F5">
+            <name lang="en">Measurement event class channel 1</name>
+            <description lang="en">
+            Low eight bits of the class of the measurement event of channel 1.
+            Default 10, CLASS1.MEASUREMENT.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="5" default="16" bgcolor="0xD8F2F5">
+            <name lang="en">Measurement event type channel 1</name>
+            <description lang="en">
+            Type of the measurement event of channel 1.
+            Default 16, Electrical potential.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="6" default="0" bgcolor="0xD8F2F5">
+            <name lang="en">Measurement event setting channel 2</name>
+            <description lang="en">
+            Settings for the measurement event of channel 2.
+            Bit 3-4 - Unit, put in the data coding byte.
+            Bit 6 - Bit 8 of the event class (class 256-511).
+            Other bits reserved.
+            </description>
+            <access>rw</access>
+            <bit pos="3" width="2" default="0">
+                <name lang="en">Unit</name>
+                <description lang="en">Unit for the measurement (0-3).</description>
+            </bit>
+            <bit pos="6" default="0">
+                <name lang="en">Class bit 8</name>
+                <description lang="en">Add 256 to the event class.</description>
+            </bit>
+        </reg>
+
+        <reg page="1" offset="7" default="10" bgcolor="0xD8F2F5">
+            <name lang="en">Measurement event class channel 2</name>
+            <description lang="en">
+            Low eight bits of the class of the measurement event of channel 2.
+            Default 10, CLASS1.MEASUREMENT.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="8" default="16" bgcolor="0xD8F2F5">
+            <name lang="en">Measurement event type channel 2</name>
+            <description lang="en">
+            Type of the measurement event of channel 2.
+            Default 16, Electrical potential.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="9" default="0" bgcolor="0xD8F2F5">
+            <name lang="en">Measurement event setting channel 3</name>
+            <description lang="en">
+            Settings for the measurement event of channel 3.
+            Bit 3-4 - Unit, put in the data coding byte.
+            Bit 6 - Bit 8 of the event class (class 256-511).
+            Other bits reserved.
+            </description>
+            <access>rw</access>
+            <bit pos="3" width="2" default="0">
+                <name lang="en">Unit</name>
+                <description lang="en">Unit for the measurement (0-3).</description>
+            </bit>
+            <bit pos="6" default="0">
+                <name lang="en">Class bit 8</name>
+                <description lang="en">Add 256 to the event class.</description>
+            </bit>
+        </reg>
+
+        <reg page="1" offset="10" default="10" bgcolor="0xD8F2F5">
+            <name lang="en">Measurement event class channel 3</name>
+            <description lang="en">
+            Low eight bits of the class of the measurement event of channel 3.
+            Default 10, CLASS1.MEASUREMENT.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="11" default="16" bgcolor="0xD8F2F5">
+            <name lang="en">Measurement event type channel 3</name>
+            <description lang="en">
+            Type of the measurement event of channel 3.
+            Default 16, Electrical potential.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="12" default="63" bgcolor="0xD8F2F5">
+            <name lang="en">k channel 0 byte 0 (MSB)</name>
+            <description lang="en">
+            Linearization k for channel 0: measurement = k * voltage + m.
+            Default 1.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="13" default="128" bgcolor="0xD8F2F5">
+            <name lang="en">k channel 0 byte 1</name>
+            <description lang="en">
+            Linearization k for channel 0: measurement = k * voltage + m.
+            Default 1.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="14" default="0" bgcolor="0xD8F2F5">
+            <name lang="en">k channel 0 byte 2</name>
+            <description lang="en">
+            Linearization k for channel 0: measurement = k * voltage + m.
+            Default 1.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="15" default="0" bgcolor="0xD8F2F5">
+            <name lang="en">k channel 0 byte 3 (LSB)</name>
+            <description lang="en">
+            Linearization k for channel 0: measurement = k * voltage + m.
+            Default 1.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="16" default="63" bgcolor="0xD8F2F5">
+            <name lang="en">k channel 1 byte 0 (MSB)</name>
+            <description lang="en">
+            Linearization k for channel 1: measurement = k * voltage + m.
+            Default 1.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="17" default="128" bgcolor="0xD8F2F5">
+            <name lang="en">k channel 1 byte 1</name>
+            <description lang="en">
+            Linearization k for channel 1: measurement = k * voltage + m.
+            Default 1.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="18" default="0" bgcolor="0xD8F2F5">
+            <name lang="en">k channel 1 byte 2</name>
+            <description lang="en">
+            Linearization k for channel 1: measurement = k * voltage + m.
+            Default 1.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="19" default="0" bgcolor="0xD8F2F5">
+            <name lang="en">k channel 1 byte 3 (LSB)</name>
+            <description lang="en">
+            Linearization k for channel 1: measurement = k * voltage + m.
+            Default 1.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="20" default="63" bgcolor="0xD8F2F5">
+            <name lang="en">k channel 2 byte 0 (MSB)</name>
+            <description lang="en">
+            Linearization k for channel 2: measurement = k * voltage + m.
+            Default 1.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="21" default="128" bgcolor="0xD8F2F5">
+            <name lang="en">k channel 2 byte 1</name>
+            <description lang="en">
+            Linearization k for channel 2: measurement = k * voltage + m.
+            Default 1.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="22" default="0" bgcolor="0xD8F2F5">
+            <name lang="en">k channel 2 byte 2</name>
+            <description lang="en">
+            Linearization k for channel 2: measurement = k * voltage + m.
+            Default 1.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="23" default="0" bgcolor="0xD8F2F5">
+            <name lang="en">k channel 2 byte 3 (LSB)</name>
+            <description lang="en">
+            Linearization k for channel 2: measurement = k * voltage + m.
+            Default 1.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="24" default="63" bgcolor="0xD8F2F5">
+            <name lang="en">k channel 3 byte 0 (MSB)</name>
+            <description lang="en">
+            Linearization k for channel 3: measurement = k * voltage + m.
+            Default 1.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="25" default="128" bgcolor="0xD8F2F5">
+            <name lang="en">k channel 3 byte 1</name>
+            <description lang="en">
+            Linearization k for channel 3: measurement = k * voltage + m.
+            Default 1.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="26" default="0" bgcolor="0xD8F2F5">
+            <name lang="en">k channel 3 byte 2</name>
+            <description lang="en">
+            Linearization k for channel 3: measurement = k * voltage + m.
+            Default 1.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="27" default="0" bgcolor="0xD8F2F5">
+            <name lang="en">k channel 3 byte 3 (LSB)</name>
+            <description lang="en">
+            Linearization k for channel 3: measurement = k * voltage + m.
+            Default 1.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="28" default="0" bgcolor="0xD8F2F5">
+            <name lang="en">m channel 0 byte 0 (MSB)</name>
+            <description lang="en">
+            Linearization m for channel 0: measurement = k * voltage + m.
+            Default 0.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="29" default="0" bgcolor="0xD8F2F5">
+            <name lang="en">m channel 0 byte 1</name>
+            <description lang="en">
+            Linearization m for channel 0: measurement = k * voltage + m.
+            Default 0.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="30" default="0" bgcolor="0xD8F2F5">
+            <name lang="en">m channel 0 byte 2</name>
+            <description lang="en">
+            Linearization m for channel 0: measurement = k * voltage + m.
+            Default 0.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="31" default="0" bgcolor="0xD8F2F5">
+            <name lang="en">m channel 0 byte 3 (LSB)</name>
+            <description lang="en">
+            Linearization m for channel 0: measurement = k * voltage + m.
+            Default 0.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="32" default="0" bgcolor="0xD8F2F5">
+            <name lang="en">m channel 1 byte 0 (MSB)</name>
+            <description lang="en">
+            Linearization m for channel 1: measurement = k * voltage + m.
+            Default 0.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="33" default="0" bgcolor="0xD8F2F5">
+            <name lang="en">m channel 1 byte 1</name>
+            <description lang="en">
+            Linearization m for channel 1: measurement = k * voltage + m.
+            Default 0.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="34" default="0" bgcolor="0xD8F2F5">
+            <name lang="en">m channel 1 byte 2</name>
+            <description lang="en">
+            Linearization m for channel 1: measurement = k * voltage + m.
+            Default 0.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="35" default="0" bgcolor="0xD8F2F5">
+            <name lang="en">m channel 1 byte 3 (LSB)</name>
+            <description lang="en">
+            Linearization m for channel 1: measurement = k * voltage + m.
+            Default 0.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="36" default="0" bgcolor="0xD8F2F5">
+            <name lang="en">m channel 2 byte 0 (MSB)</name>
+            <description lang="en">
+            Linearization m for channel 2: measurement = k * voltage + m.
+            Default 0.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="37" default="0" bgcolor="0xD8F2F5">
+            <name lang="en">m channel 2 byte 1</name>
+            <description lang="en">
+            Linearization m for channel 2: measurement = k * voltage + m.
+            Default 0.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="38" default="0" bgcolor="0xD8F2F5">
+            <name lang="en">m channel 2 byte 2</name>
+            <description lang="en">
+            Linearization m for channel 2: measurement = k * voltage + m.
+            Default 0.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="39" default="0" bgcolor="0xD8F2F5">
+            <name lang="en">m channel 2 byte 3 (LSB)</name>
+            <description lang="en">
+            Linearization m for channel 2: measurement = k * voltage + m.
+            Default 0.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="40" default="0" bgcolor="0xD8F2F5">
+            <name lang="en">m channel 3 byte 0 (MSB)</name>
+            <description lang="en">
+            Linearization m for channel 3: measurement = k * voltage + m.
+            Default 0.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="41" default="0" bgcolor="0xD8F2F5">
+            <name lang="en">m channel 3 byte 1</name>
+            <description lang="en">
+            Linearization m for channel 3: measurement = k * voltage + m.
+            Default 0.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="42" default="0" bgcolor="0xD8F2F5">
+            <name lang="en">m channel 3 byte 2</name>
+            <description lang="en">
+            Linearization m for channel 3: measurement = k * voltage + m.
+            Default 0.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="43" default="0" bgcolor="0xD8F2F5">
+            <name lang="en">m channel 3 byte 3 (LSB)</name>
+            <description lang="en">
+            Linearization m for channel 3: measurement = k * voltage + m.
+            Default 0.0.
+            32-bit float, MSB first.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="1" offset="44" bgcolor="0xD8F2F5">
+            <name lang="en">Measurement channel 0 byte 0 (MSB)</name>
+            <description lang="en">
+            Measurement for channel 0, k * voltage + m. Read only.
+            32-bit float, MSB first.
+            </description>
+            <access>r</access>
+        </reg>
+
+        <reg page="1" offset="45" bgcolor="0xD8F2F5">
+            <name lang="en">Measurement channel 0 byte 1</name>
+            <description lang="en">
+            Measurement for channel 0, k * voltage + m. Read only.
+            32-bit float, MSB first.
+            </description>
+            <access>r</access>
+        </reg>
+
+        <reg page="1" offset="46" bgcolor="0xD8F2F5">
+            <name lang="en">Measurement channel 0 byte 2</name>
+            <description lang="en">
+            Measurement for channel 0, k * voltage + m. Read only.
+            32-bit float, MSB first.
+            </description>
+            <access>r</access>
+        </reg>
+
+        <reg page="1" offset="47" bgcolor="0xD8F2F5">
+            <name lang="en">Measurement channel 0 byte 3 (LSB)</name>
+            <description lang="en">
+            Measurement for channel 0, k * voltage + m. Read only.
+            32-bit float, MSB first.
+            </description>
+            <access>r</access>
+        </reg>
+
+        <reg page="1" offset="48" bgcolor="0xD8F2F5">
+            <name lang="en">Measurement channel 1 byte 0 (MSB)</name>
+            <description lang="en">
+            Measurement for channel 1, k * voltage + m. Read only.
+            32-bit float, MSB first.
+            </description>
+            <access>r</access>
+        </reg>
+
+        <reg page="1" offset="49" bgcolor="0xD8F2F5">
+            <name lang="en">Measurement channel 1 byte 1</name>
+            <description lang="en">
+            Measurement for channel 1, k * voltage + m. Read only.
+            32-bit float, MSB first.
+            </description>
+            <access>r</access>
+        </reg>
+
+        <reg page="1" offset="50" bgcolor="0xD8F2F5">
+            <name lang="en">Measurement channel 1 byte 2</name>
+            <description lang="en">
+            Measurement for channel 1, k * voltage + m. Read only.
+            32-bit float, MSB first.
+            </description>
+            <access>r</access>
+        </reg>
+
+        <reg page="1" offset="51" bgcolor="0xD8F2F5">
+            <name lang="en">Measurement channel 1 byte 3 (LSB)</name>
+            <description lang="en">
+            Measurement for channel 1, k * voltage + m. Read only.
+            32-bit float, MSB first.
+            </description>
+            <access>r</access>
+        </reg>
+
+        <reg page="1" offset="52" bgcolor="0xD8F2F5">
+            <name lang="en">Measurement channel 2 byte 0 (MSB)</name>
+            <description lang="en">
+            Measurement for channel 2, k * voltage + m. Read only.
+            32-bit float, MSB first.
+            </description>
+            <access>r</access>
+        </reg>
+
+        <reg page="1" offset="53" bgcolor="0xD8F2F5">
+            <name lang="en">Measurement channel 2 byte 1</name>
+            <description lang="en">
+            Measurement for channel 2, k * voltage + m. Read only.
+            32-bit float, MSB first.
+            </description>
+            <access>r</access>
+        </reg>
+
+        <reg page="1" offset="54" bgcolor="0xD8F2F5">
+            <name lang="en">Measurement channel 2 byte 2</name>
+            <description lang="en">
+            Measurement for channel 2, k * voltage + m. Read only.
+            32-bit float, MSB first.
+            </description>
+            <access>r</access>
+        </reg>
+
+        <reg page="1" offset="55" bgcolor="0xD8F2F5">
+            <name lang="en">Measurement channel 2 byte 3 (LSB)</name>
+            <description lang="en">
+            Measurement for channel 2, k * voltage + m. Read only.
+            32-bit float, MSB first.
+            </description>
+            <access>r</access>
+        </reg>
+
+        <reg page="1" offset="56" bgcolor="0xD8F2F5">
+            <name lang="en">Measurement channel 3 byte 0 (MSB)</name>
+            <description lang="en">
+            Measurement for channel 3, k * voltage + m. Read only.
+            32-bit float, MSB first.
+            </description>
+            <access>r</access>
+        </reg>
+
+        <reg page="1" offset="57" bgcolor="0xD8F2F5">
+            <name lang="en">Measurement channel 3 byte 1</name>
+            <description lang="en">
+            Measurement for channel 3, k * voltage + m. Read only.
+            32-bit float, MSB first.
+            </description>
+            <access>r</access>
+        </reg>
+
+        <reg page="1" offset="58" bgcolor="0xD8F2F5">
+            <name lang="en">Measurement channel 3 byte 2</name>
+            <description lang="en">
+            Measurement for channel 3, k * voltage + m. Read only.
+            32-bit float, MSB first.
+            </description>
+            <access>r</access>
+        </reg>
+
+        <reg page="1" offset="59" bgcolor="0xD8F2F5">
+            <name lang="en">Measurement channel 3 byte 3 (LSB)</name>
+            <description lang="en">
+            Measurement for channel 3, k * voltage + m. Read only.
+            32-bit float, MSB first.
+            </description>
+            <access>r</access>
+        </reg>
+
+        <!-- ===================== Page 2: decision matrix ===================== -->
+
+        <reg page="2" offset="0" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 1: Originating address</name>
+            <description lang="en">
+            Nickname of the node that may trigger the row, checked if bit 6 of the
+            flags is set. On Wi-Fi the last byte of the sender GUID.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="2" offset="1" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 1: Flags</name>
+            <description lang="en">
+            Bit 7 - Enable the row.
+            Bit 6 - Check the originating address.
+            Bit 5 - Hardcoded (not used).
+            Bit 4 - Check the zone.
+            Bit 3 - Check the subzone.
+            Bit 2 - Reserved.
+            Bit 1 - Bit 8 of the class mask.
+            Bit 0 - Bit 8 of the class filter.
+            </description>
+            <access>rw</access>
+            <bit pos="7" default="0">
+                <name lang="en">Enabled</name>
+                <description lang="en">Enable the row.</description>
+            </bit>
+            <bit pos="6" default="0">
+                <name lang="en">Check originating address</name>
+                <description lang="en"></description>
+            </bit>
+            <bit pos="4" default="0">
+                <name lang="en">Check zone</name>
+                <description lang="en"></description>
+            </bit>
+            <bit pos="3" default="0">
+                <name lang="en">Check subzone</name>
+                <description lang="en"></description>
+            </bit>
+            <bit pos="1" default="0">
+                <name lang="en">Class mask bit 8</name>
+                <description lang="en"></description>
+            </bit>
+            <bit pos="0" default="0">
+                <name lang="en">Class filter bit 8</name>
+                <description lang="en"></description>
+            </bit>
+        </reg>
+
+        <reg page="2" offset="2" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 1: Class mask</name>
+            <description lang="en">
+            Low eight bits of the class mask.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="2" offset="3" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 1: Class filter</name>
+            <description lang="en">
+            Low eight bits of the class filter.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="2" offset="4" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 1: Type mask</name>
+            <description lang="en">
+            Type mask for the events that trigger the action.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="2" offset="5" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 1: Type filter</name>
+            <description lang="en">
+            Type filter for the events that trigger the action.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="2" offset="6" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 1: Action</name>
+            <description lang="en">
+            The action to do when an event matches the row.
+            0 - NOOP. 1 - SET. 2 - CLR. 3 - TOGGLE. 4 - STATUS. 5 - STATUSALL.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="2" offset="7" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 1: Action parameter</name>
+            <description lang="en">
+            SET/CLR/TOGGLE: the I/O channels, bit 0 = I/O 0, bit 1 = I/O 1.
+            STATUS: the sensor index, as byte 0 of Sync.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="2" offset="8" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 2: Originating address</name>
+            <description lang="en">
+            Nickname of the node that may trigger the row, checked if bit 6 of the
+            flags is set. On Wi-Fi the last byte of the sender GUID.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="2" offset="9" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 2: Flags</name>
+            <description lang="en">
+            Bit 7 - Enable the row.
+            Bit 6 - Check the originating address.
+            Bit 5 - Hardcoded (not used).
+            Bit 4 - Check the zone.
+            Bit 3 - Check the subzone.
+            Bit 2 - Reserved.
+            Bit 1 - Bit 8 of the class mask.
+            Bit 0 - Bit 8 of the class filter.
+            </description>
+            <access>rw</access>
+            <bit pos="7" default="0">
+                <name lang="en">Enabled</name>
+                <description lang="en">Enable the row.</description>
+            </bit>
+            <bit pos="6" default="0">
+                <name lang="en">Check originating address</name>
+                <description lang="en"></description>
+            </bit>
+            <bit pos="4" default="0">
+                <name lang="en">Check zone</name>
+                <description lang="en"></description>
+            </bit>
+            <bit pos="3" default="0">
+                <name lang="en">Check subzone</name>
+                <description lang="en"></description>
+            </bit>
+            <bit pos="1" default="0">
+                <name lang="en">Class mask bit 8</name>
+                <description lang="en"></description>
+            </bit>
+            <bit pos="0" default="0">
+                <name lang="en">Class filter bit 8</name>
+                <description lang="en"></description>
+            </bit>
+        </reg>
+
+        <reg page="2" offset="10" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 2: Class mask</name>
+            <description lang="en">
+            Low eight bits of the class mask.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="2" offset="11" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 2: Class filter</name>
+            <description lang="en">
+            Low eight bits of the class filter.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="2" offset="12" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 2: Type mask</name>
+            <description lang="en">
+            Type mask for the events that trigger the action.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="2" offset="13" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 2: Type filter</name>
+            <description lang="en">
+            Type filter for the events that trigger the action.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="2" offset="14" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 2: Action</name>
+            <description lang="en">
+            The action to do when an event matches the row.
+            0 - NOOP. 1 - SET. 2 - CLR. 3 - TOGGLE. 4 - STATUS. 5 - STATUSALL.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="2" offset="15" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 2: Action parameter</name>
+            <description lang="en">
+            SET/CLR/TOGGLE: the I/O channels, bit 0 = I/O 0, bit 1 = I/O 1.
+            STATUS: the sensor index, as byte 0 of Sync.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="2" offset="16" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 3: Originating address</name>
+            <description lang="en">
+            Nickname of the node that may trigger the row, checked if bit 6 of the
+            flags is set. On Wi-Fi the last byte of the sender GUID.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="2" offset="17" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 3: Flags</name>
+            <description lang="en">
+            Bit 7 - Enable the row.
+            Bit 6 - Check the originating address.
+            Bit 5 - Hardcoded (not used).
+            Bit 4 - Check the zone.
+            Bit 3 - Check the subzone.
+            Bit 2 - Reserved.
+            Bit 1 - Bit 8 of the class mask.
+            Bit 0 - Bit 8 of the class filter.
+            </description>
+            <access>rw</access>
+            <bit pos="7" default="0">
+                <name lang="en">Enabled</name>
+                <description lang="en">Enable the row.</description>
+            </bit>
+            <bit pos="6" default="0">
+                <name lang="en">Check originating address</name>
+                <description lang="en"></description>
+            </bit>
+            <bit pos="4" default="0">
+                <name lang="en">Check zone</name>
+                <description lang="en"></description>
+            </bit>
+            <bit pos="3" default="0">
+                <name lang="en">Check subzone</name>
+                <description lang="en"></description>
+            </bit>
+            <bit pos="1" default="0">
+                <name lang="en">Class mask bit 8</name>
+                <description lang="en"></description>
+            </bit>
+            <bit pos="0" default="0">
+                <name lang="en">Class filter bit 8</name>
+                <description lang="en"></description>
+            </bit>
+        </reg>
+
+        <reg page="2" offset="18" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 3: Class mask</name>
+            <description lang="en">
+            Low eight bits of the class mask.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="2" offset="19" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 3: Class filter</name>
+            <description lang="en">
+            Low eight bits of the class filter.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="2" offset="20" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 3: Type mask</name>
+            <description lang="en">
+            Type mask for the events that trigger the action.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="2" offset="21" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 3: Type filter</name>
+            <description lang="en">
+            Type filter for the events that trigger the action.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="2" offset="22" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 3: Action</name>
+            <description lang="en">
+            The action to do when an event matches the row.
+            0 - NOOP. 1 - SET. 2 - CLR. 3 - TOGGLE. 4 - STATUS. 5 - STATUSALL.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="2" offset="23" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 3: Action parameter</name>
+            <description lang="en">
+            SET/CLR/TOGGLE: the I/O channels, bit 0 = I/O 0, bit 1 = I/O 1.
+            STATUS: the sensor index, as byte 0 of Sync.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="2" offset="24" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 4: Originating address</name>
+            <description lang="en">
+            Nickname of the node that may trigger the row, checked if bit 6 of the
+            flags is set. On Wi-Fi the last byte of the sender GUID.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="2" offset="25" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 4: Flags</name>
+            <description lang="en">
+            Bit 7 - Enable the row.
+            Bit 6 - Check the originating address.
+            Bit 5 - Hardcoded (not used).
+            Bit 4 - Check the zone.
+            Bit 3 - Check the subzone.
+            Bit 2 - Reserved.
+            Bit 1 - Bit 8 of the class mask.
+            Bit 0 - Bit 8 of the class filter.
+            </description>
+            <access>rw</access>
+            <bit pos="7" default="0">
+                <name lang="en">Enabled</name>
+                <description lang="en">Enable the row.</description>
+            </bit>
+            <bit pos="6" default="0">
+                <name lang="en">Check originating address</name>
+                <description lang="en"></description>
+            </bit>
+            <bit pos="4" default="0">
+                <name lang="en">Check zone</name>
+                <description lang="en"></description>
+            </bit>
+            <bit pos="3" default="0">
+                <name lang="en">Check subzone</name>
+                <description lang="en"></description>
+            </bit>
+            <bit pos="1" default="0">
+                <name lang="en">Class mask bit 8</name>
+                <description lang="en"></description>
+            </bit>
+            <bit pos="0" default="0">
+                <name lang="en">Class filter bit 8</name>
+                <description lang="en"></description>
+            </bit>
+        </reg>
+
+        <reg page="2" offset="26" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 4: Class mask</name>
+            <description lang="en">
+            Low eight bits of the class mask.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="2" offset="27" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 4: Class filter</name>
+            <description lang="en">
+            Low eight bits of the class filter.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="2" offset="28" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 4: Type mask</name>
+            <description lang="en">
+            Type mask for the events that trigger the action.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="2" offset="29" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 4: Type filter</name>
+            <description lang="en">
+            Type filter for the events that trigger the action.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="2" offset="30" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 4: Action</name>
+            <description lang="en">
+            The action to do when an event matches the row.
+            0 - NOOP. 1 - SET. 2 - CLR. 3 - TOGGLE. 4 - STATUS. 5 - STATUSALL.
+            </description>
+            <access>rw</access>
+        </reg>
+
+        <reg page="2" offset="31" default="0" bgcolor="0xCCCCCC">
+            <name lang="en">Decision matrix row 4: Action parameter</name>
+            <description lang="en">
+            SET/CLR/TOGGLE: the I/O channels, bit 0 = I/O 0, bit 1 = I/O 1.
+            STATUS: the sensor index, as byte 0 of Sync.
+            </description>
+            <access>rw</access>
+        </reg>
+
+    </registers>
+
+    <abstractions>
+
+        <abstraction type="uint16_t" page="0" offset="19" bgcolor="0xE0E0FF">
+            <name lang="en">ch0_value</name>
+            <description lang="en">A/D value for channel 0.</description>
+            <access>r</access>
+        </abstraction>
+
+        <abstraction type="uint16_t" page="0" offset="21" bgcolor="0xE0E0FF">
+            <name lang="en">ch1_value</name>
+            <description lang="en">A/D value for channel 1.</description>
+            <access>r</access>
+        </abstraction>
+
+        <abstraction type="uint16_t" page="0" offset="23" bgcolor="0xE0E0FF">
+            <name lang="en">ch2_value</name>
+            <description lang="en">A/D value for channel 2.</description>
+            <access>r</access>
+        </abstraction>
+
+        <abstraction type="uint16_t" page="0" offset="25" bgcolor="0xE0E0FF">
+            <name lang="en">ch3_value</name>
+            <description lang="en">A/D value for channel 3.</description>
+            <access>r</access>
+        </abstraction>
+
+        <abstraction type="float" page="1" offset="44" bgcolor="0xD8F2F5">
+            <name lang="en">ch0_measurement_value</name>
+            <description lang="en">Measurement value for channel 0.</description>
+            <access>r</access>
+        </abstraction>
+
+        <abstraction type="float" page="1" offset="48" bgcolor="0xD8F2F5">
+            <name lang="en">ch1_measurement_value</name>
+            <description lang="en">Measurement value for channel 1.</description>
+            <access>r</access>
+        </abstraction>
+
+        <abstraction type="float" page="1" offset="52" bgcolor="0xD8F2F5">
+            <name lang="en">ch2_measurement_value</name>
+            <description lang="en">Measurement value for channel 2.</description>
+            <access>r</access>
+        </abstraction>
+
+        <abstraction type="float" page="1" offset="56" bgcolor="0xD8F2F5">
+            <name lang="en">ch3_measurement_value</name>
+            <description lang="en">Measurement value for channel 3.</description>
+            <access>r</access>
+        </abstraction>
+
+        <abstraction type="uint16_t" page="0" offset="27" bgcolor="0xFFE5CC">
+            <name lang="en">ch0_report_interval</name>
+            <description lang="en">A/D report interval in milliseconds for channel 0. 0 = off.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="uint16_t" page="0" offset="29" bgcolor="0xFFE5CC">
+            <name lang="en">ch1_report_interval</name>
+            <description lang="en">A/D report interval in milliseconds for channel 1. 0 = off.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="uint16_t" page="0" offset="31" bgcolor="0xFFE5CC">
+            <name lang="en">ch2_report_interval</name>
+            <description lang="en">A/D report interval in milliseconds for channel 2. 0 = off.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="uint16_t" page="0" offset="33" bgcolor="0xFFE5CC">
+            <name lang="en">ch3_report_interval</name>
+            <description lang="en">A/D report interval in milliseconds for channel 3. 0 = off.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="uint16_t" page="0" offset="55" bgcolor="0xFFE5CC">
+            <name lang="en">ch0_measurement_report_interval</name>
+            <description lang="en">Measurement report interval in milliseconds for channel 0. 0 = off.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="uint16_t" page="0" offset="57" bgcolor="0xFFE5CC">
+            <name lang="en">ch1_measurement_report_interval</name>
+            <description lang="en">Measurement report interval in milliseconds for channel 1. 0 = off.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="uint16_t" page="0" offset="59" bgcolor="0xFFE5CC">
+            <name lang="en">ch2_measurement_report_interval</name>
+            <description lang="en">Measurement report interval in milliseconds for channel 2. 0 = off.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="uint16_t" page="0" offset="61" bgcolor="0xFFE5CC">
+            <name lang="en">ch3_measurement_report_interval</name>
+            <description lang="en">Measurement report interval in milliseconds for channel 3. 0 = off.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="uint16_t" page="0" offset="35" bgcolor="0xFFD8D8">
+            <name lang="en">ch0_low_alarm</name>
+            <description lang="en">Low alarm set point for channel 0.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="uint16_t" page="0" offset="37" bgcolor="0xFFD8D8">
+            <name lang="en">ch1_low_alarm</name>
+            <description lang="en">Low alarm set point for channel 1.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="uint16_t" page="0" offset="39" bgcolor="0xFFD8D8">
+            <name lang="en">ch2_low_alarm</name>
+            <description lang="en">Low alarm set point for channel 2.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="uint16_t" page="0" offset="41" bgcolor="0xFFD8D8">
+            <name lang="en">ch3_low_alarm</name>
+            <description lang="en">Low alarm set point for channel 3.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="uint16_t" page="0" offset="43" bgcolor="0xFFD8D8">
+            <name lang="en">ch0_high_alarm</name>
+            <description lang="en">High alarm set point for channel 0.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="uint16_t" page="0" offset="45" bgcolor="0xFFD8D8">
+            <name lang="en">ch1_high_alarm</name>
+            <description lang="en">High alarm set point for channel 1.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="uint16_t" page="0" offset="47" bgcolor="0xFFD8D8">
+            <name lang="en">ch2_high_alarm</name>
+            <description lang="en">High alarm set point for channel 2.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="uint16_t" page="0" offset="49" bgcolor="0xFFD8D8">
+            <name lang="en">ch3_high_alarm</name>
+            <description lang="en">High alarm set point for channel 3.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="uint16_t" page="0" offset="63" bgcolor="0xF0F0F0">
+            <name lang="en">ch0_low</name>
+            <description lang="en">Lowest A/D value read on channel 0. Write 0xFFFF to start over.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="uint16_t" page="0" offset="65" bgcolor="0xF0F0F0">
+            <name lang="en">ch1_low</name>
+            <description lang="en">Lowest A/D value read on channel 1. Write 0xFFFF to start over.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="uint16_t" page="0" offset="67" bgcolor="0xF0F0F0">
+            <name lang="en">ch2_low</name>
+            <description lang="en">Lowest A/D value read on channel 2. Write 0xFFFF to start over.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="uint16_t" page="0" offset="69" bgcolor="0xF0F0F0">
+            <name lang="en">ch3_low</name>
+            <description lang="en">Lowest A/D value read on channel 3. Write 0xFFFF to start over.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="uint16_t" page="0" offset="71" bgcolor="0xF0F0F0">
+            <name lang="en">ch0_high</name>
+            <description lang="en">Highest A/D value read on channel 0. Write 0 to start over.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="uint16_t" page="0" offset="73" bgcolor="0xF0F0F0">
+            <name lang="en">ch1_high</name>
+            <description lang="en">Highest A/D value read on channel 1. Write 0 to start over.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="uint16_t" page="0" offset="75" bgcolor="0xF0F0F0">
+            <name lang="en">ch2_high</name>
+            <description lang="en">Highest A/D value read on channel 2. Write 0 to start over.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="uint16_t" page="0" offset="77" bgcolor="0xF0F0F0">
+            <name lang="en">ch3_high</name>
+            <description lang="en">Highest A/D value read on channel 3. Write 0 to start over.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="float" default="1" page="1" offset="12" bgcolor="0xD8F2F5">
+            <name lang="en">ch0_k</name>
+            <description lang="en">Linearization k for channel 0.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="float" default="0" page="1" offset="28" bgcolor="0xD8F2F5">
+            <name lang="en">ch0_m</name>
+            <description lang="en">Linearization m for channel 0.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="float" default="1" page="1" offset="16" bgcolor="0xD8F2F5">
+            <name lang="en">ch1_k</name>
+            <description lang="en">Linearization k for channel 1.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="float" default="0" page="1" offset="32" bgcolor="0xD8F2F5">
+            <name lang="en">ch1_m</name>
+            <description lang="en">Linearization m for channel 1.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="float" default="1" page="1" offset="20" bgcolor="0xD8F2F5">
+            <name lang="en">ch2_k</name>
+            <description lang="en">Linearization k for channel 2.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="float" default="0" page="1" offset="36" bgcolor="0xD8F2F5">
+            <name lang="en">ch2_m</name>
+            <description lang="en">Linearization m for channel 2.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="float" default="1" page="1" offset="24" bgcolor="0xD8F2F5">
+            <name lang="en">ch3_k</name>
+            <description lang="en">Linearization k for channel 3.</description>
+            <access>rw</access>
+        </abstraction>
+
+        <abstraction type="float" default="0" page="1" offset="40" bgcolor="0xD8F2F5">
+            <name lang="en">ch3_m</name>
+            <description lang="en">Linearization m for channel 3.</description>
+            <access>rw</access>
+        </abstraction>
+
+    </abstractions>
+
+    <alarm>
+        <bit pos="1">
+            <name lang="en">Low alarm</name>
+            <description lang="en">The value of one of the A/D channels has gone below its low alarm set point.</description>
+        </bit>
+        <bit pos="2">
+            <name lang="en">High alarm</name>
+            <description lang="en">The value of one of the A/D channels has gone above its high alarm set point.</description>
+        </bit>
+    </alarm>
+
+    <!-- Decision matrix -->
+    <dmatrix>
+        <level>1</level>
+        <start page="2" offset="0"/>
+        <rowcnt>4</rowcnt>
+
+        <action code="0x00">
+            <name lang="en">NOOP</name>
+            <description lang="en">No operation.</description>
+        </action>
+
+        <action code="0x01">
+            <name lang="en">SET</name>
+            <description lang="en">Set the outputs of the I/O channels high. No event is sent.</description>
+            <param>
+                <name lang="en">I/O channels</name>
+                <description lang="en">Bit 0 = I/O 0, bit 1 = I/O 1.</description>
+                <valuelist>
+                    <item value="0x01">
+                        <name lang="en">I/O 0</name>
+                        <description lang="en">I/O channel 0</description>
+                    </item>
+                    <item value="0x02">
+                        <name lang="en">I/O 1</name>
+                        <description lang="en">I/O channel 1</description>
+                    </item>
+                    <item value="0x03">
+                        <name lang="en">I/O 0 and 1</name>
+                        <description lang="en">Both I/O channels</description>
+                    </item>
+                </valuelist>
+            </param>
+        </action>
+
+        <action code="0x02">
+            <name lang="en">CLR</name>
+            <description lang="en">Set the outputs of the I/O channels low. No event is sent.</description>
+            <param>
+                <name lang="en">I/O channels</name>
+                <description lang="en">Bit 0 = I/O 0, bit 1 = I/O 1.</description>
+                <valuelist>
+                    <item value="0x01">
+                        <name lang="en">I/O 0</name>
+                        <description lang="en">I/O channel 0</description>
+                    </item>
+                    <item value="0x02">
+                        <name lang="en">I/O 1</name>
+                        <description lang="en">I/O channel 1</description>
+                    </item>
+                    <item value="0x03">
+                        <name lang="en">I/O 0 and 1</name>
+                        <description lang="en">Both I/O channels</description>
+                    </item>
+                </valuelist>
+            </param>
+        </action>
+
+        <action code="0x03">
+            <name lang="en">TOGGLE</name>
+            <description lang="en">Toggle the outputs of the I/O channels. No event is sent.</description>
+            <param>
+                <name lang="en">I/O channels</name>
+                <description lang="en">Bit 0 = I/O 0, bit 1 = I/O 1.</description>
+                <valuelist>
+                    <item value="0x01">
+                        <name lang="en">I/O 0</name>
+                        <description lang="en">I/O channel 0</description>
+                    </item>
+                    <item value="0x02">
+                        <name lang="en">I/O 1</name>
+                        <description lang="en">I/O channel 1</description>
+                    </item>
+                    <item value="0x03">
+                        <name lang="en">I/O 0 and 1</name>
+                        <description lang="en">Both I/O channels</description>
+                    </item>
+                </valuelist>
+            </param>
+        </action>
+
+        <action code="0x04">
+            <name lang="en">STATUS</name>
+            <description lang="en">Report status as for CLASS1.CONTROL, Sync with the module zone and subzone.</description>
+            <param>
+                <name lang="en">Sensor index</name>
+                <description lang="en">Bits 7-4: 0 = A/D values, 1 = measurements, 2 = I/O state, 15 = all. Bits 0-3: the A/D channels.</description>
+                <valuelist>
+                    <item value="0x0F">
+                        <name lang="en">A/D values</name>
+                        <description lang="en">All A/D value events</description>
+                    </item>
+                    <item value="0x1F">
+                        <name lang="en">Measurements</name>
+                        <description lang="en">All measurement events</description>
+                    </item>
+                    <item value="0x20">
+                        <name lang="en">I/O state</name>
+                        <description lang="en">The I/O value event</description>
+                    </item>
+                    <item value="0xFF">
+                        <name lang="en">All</name>
+                        <description lang="en">Everything</description>
+                    </item>
+                </valuelist>
+            </param>
+        </action>
+
+        <action code="0x05">
+            <name lang="en">STATUSALL</name>
+            <description lang="en">Report all A/D values, all measurements and the I/O state.</description>
+        </action>
+
+    </dmatrix>
+
+    <events>
+
+        <event class="0x00f" type="0x02" >
+            <name lang="en">A/D value</name>
+            <description lang="en">Sent each A/D report interval and on a status request.</description>
+            <priority>3</priority>
+            <data offset="0" >
+                <name lang="en">Data coding</name>
+                <description lang="en">0b01100iii: integer, channel iii (0x60-0x63).</description>
+            </data>
+            <data offset="1" >
+                <name lang="en">Reserved</name>
+                <description lang="en">0</description>
+            </data>
+            <data offset="2" >
+                <name lang="en">Reserved</name>
+                <description lang="en">0</description>
+            </data>
+            <data offset="3" >
+                <name lang="en">A/D value MSB</name>
+                <description lang="en"></description>
+            </data>
+            <data offset="4" >
+                <name lang="en">A/D value LSB</name>
+                <description lang="en"></description>
+            </data>
+        </event>
+
+        <event class="0x00a" type="0x10" >
+            <name lang="en">Measurement</name>
+            <description lang="en">Sent each measurement report interval and on a status request. Class and type are set on page 1 (default CLASS1.MEASUREMENT, Electrical potential).</description>
+            <priority>3</priority>
+            <data offset="0" >
+                <name lang="en">Data coding</name>
+                <description lang="en">0b101uuiii: float, unit uu, channel iii.</description>
+            </data>
+            <data offset="1" >
+                <name lang="en">Float byte 0 (MSB)</name>
+                <description lang="en"></description>
+            </data>
+            <data offset="2" >
+                <name lang="en">Float byte 1</name>
+                <description lang="en"></description>
+            </data>
+            <data offset="3" >
+                <name lang="en">Float byte 2</name>
+                <description lang="en"></description>
+            </data>
+            <data offset="4" >
+                <name lang="en">Float byte 3 (LSB)</name>
+                <description lang="en"></description>
+            </data>
+        </event>
+
+        <event class="0x001" type="0x02" >
+            <name lang="en">Alarm occurred</name>
+            <description lang="en">A low or high alarm on an A/D channel.</description>
+            <priority>0</priority>
+            <data offset="0" >
+                <name lang="en">Index</name>
+                <description lang="en">Channel 0-3 for a low alarm, 0x80-0x83 for a high alarm.</description>
+            </data>
+            <data offset="1" >
+                <name lang="en">Zone</name>
+                <description lang="en">Zone of the channel (registers 2, 4, 6, 8).</description>
+            </data>
+            <data offset="2" >
+                <name lang="en">Subzone</name>
+                <description lang="en">Subzone of the channel (registers 3, 5, 7, 9).</description>
+            </data>
+        </event>
+
+        <event class="0x014" type="0x03" >
+            <name lang="en">On</name>
+            <description lang="en">An I/O input with events on went high.</description>
+            <priority>3</priority>
+            <data offset="0" >
+                <name lang="en">Index</name>
+                <description lang="en">I/O channel, 0 or 1.</description>
+            </data>
+            <data offset="1" >
+                <name lang="en">Zone</name>
+                <description lang="en">Zone of the I/O channel (register 10 or 12).</description>
+            </data>
+            <data offset="2" >
+                <name lang="en">Subzone</name>
+                <description lang="en">Subzone of the I/O channel (register 11 or 13).</description>
+            </data>
+        </event>
+
+        <event class="0x014" type="0x04" >
+            <name lang="en">Off</name>
+            <description lang="en">An I/O input with events on went low.</description>
+            <priority>3</priority>
+            <data offset="0" >
+                <name lang="en">Index</name>
+                <description lang="en">I/O channel, 0 or 1.</description>
+            </data>
+            <data offset="1" >
+                <name lang="en">Zone</name>
+                <description lang="en">Zone of the I/O channel (register 10 or 12).</description>
+            </data>
+            <data offset="2" >
+                <name lang="en">Subzone</name>
+                <description lang="en">Subzone of the I/O channel (register 11 or 13).</description>
+            </data>
+        </event>
+
+        <event class="0x01e" type="0x05" >
+            <name lang="en">TurnOn</name>
+            <description lang="en">An I/O input with events and TurnOn/TurnOff on went high.</description>
+            <priority>3</priority>
+            <data offset="0" >
+                <name lang="en">Index</name>
+                <description lang="en">I/O channel, 0 or 1.</description>
+            </data>
+            <data offset="1" >
+                <name lang="en">Zone</name>
+                <description lang="en">Zone of the I/O channel (register 10 or 12).</description>
+            </data>
+            <data offset="2" >
+                <name lang="en">Subzone</name>
+                <description lang="en">Subzone of the I/O channel (register 11 or 13).</description>
+            </data>
+        </event>
+
+        <event class="0x01e" type="0x06" >
+            <name lang="en">TurnOff</name>
+            <description lang="en">An I/O input with events and TurnOn/TurnOff on went low.</description>
+            <priority>3</priority>
+            <data offset="0" >
+                <name lang="en">Index</name>
+                <description lang="en">I/O channel, 0 or 1.</description>
+            </data>
+            <data offset="1" >
+                <name lang="en">Zone</name>
+                <description lang="en">Zone of the I/O channel (register 10 or 12).</description>
+            </data>
+            <data offset="2" >
+                <name lang="en">Subzone</name>
+                <description lang="en">Subzone of the I/O channel (register 11 or 13).</description>
+            </data>
+        </event>
+
+        <event class="0x00f" type="0x01" >
+            <name lang="en">I/O value</name>
+            <description lang="en">The I/O state, sent on a status request.</description>
+            <priority>3</priority>
+            <data offset="0" >
+                <name lang="en">Data coding</name>
+                <description lang="en">0x60: integer, index 0.</description>
+            </data>
+            <data offset="1" >
+                <name lang="en">Reserved</name>
+                <description lang="en">0</description>
+            </data>
+            <data offset="2" >
+                <name lang="en">I/O state</name>
+                <description lang="en">Bit 0 = I/O 0, bit 1 = I/O 1.</description>
+            </data>
+        </event>
+
+    </events>
+
+</module>
+</vscp>

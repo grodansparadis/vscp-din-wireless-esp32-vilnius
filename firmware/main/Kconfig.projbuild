@@ -1,0 +1,260 @@
+menu "VSCP Vilnius A/D module"
+
+    choice VILNIUS_TRANSPORT_DEFAULT
+        prompt "Transport on first start"
+        default VILNIUS_TRANSPORT_DEFAULT_CAN
+        help
+            The transport used the first time the module starts (and after the
+            flash is erased). It is saved in register 81 (page 0) and can be changed
+            later in that register or by holding the init button for ten
+            seconds.
+
+        config VILNIUS_TRANSPORT_DEFAULT_CAN
+            bool "CAN (CAN4VSCP, VSCP Level I)"
+        config VILNIUS_TRANSPORT_DEFAULT_WIFI
+            bool "Wi-Fi (VSCP Level II)"
+    endchoice
+
+    config VILNIUS_MDF_URL
+        string "MDF URL (max 32 characters, without http://)"
+        default "eurosource.se/vilnius_esp32.xml"
+
+    menu "Board"
+        comment "Defaults: ESP32-S3-WROOM-1 board. Other defaults for the ESP32 and ESP32-C3."
+        comment "A/D channels must be on ADC1 pins. -1 = no GPIO for the channel."
+        comment "ESP32-C3: GPIO20/21 (UART0) are CAN RX/TX, so the log is on USB."
+
+        config VILNIUS_AD0_GPIO
+            int "A/D channel 0 GPIO (ADC1 pin, -1 = none)"
+            range -1 48
+            default 36 if IDF_TARGET_ESP32
+            default 0 if IDF_TARGET_ESP32C3
+            default 4
+
+        config VILNIUS_AD1_GPIO
+            int "A/D channel 1 GPIO (ADC1 pin, -1 = none)"
+            range -1 48
+            default 39 if IDF_TARGET_ESP32
+            default 1 if IDF_TARGET_ESP32C3
+            default 5
+
+        config VILNIUS_AD2_GPIO
+            int "A/D channel 2 GPIO (ADC1 pin, -1 = none)"
+            range -1 48
+            default 34 if IDF_TARGET_ESP32
+            default 3 if IDF_TARGET_ESP32C3
+            default 6
+
+        config VILNIUS_AD3_GPIO
+            int "A/D channel 3 GPIO (ADC1 pin, -1 = none)"
+            range -1 48
+            default 35 if IDF_TARGET_ESP32
+            default 4 if IDF_TARGET_ESP32C3
+            default 7
+
+        config VILNIUS_AD_DIVIDER_X1000
+            int "A/D input divider x 1000 (module input voltage / pin voltage)"
+            range 1000 20000
+            default 2000
+            help
+                The voltage at the module input is the voltage at the ESP32
+                pin times this value / 1000. The default 2000 is a 1:2 divider
+                (for example 10k/10k), so 0-5 V at the input gives 0-2.5 V at
+                the pin. A/D values are 0-1023 for 0-5 V at the input, as on
+                the CAN4VSCP Vilnius.
+
+        config VILNIUS_IO0_GPIO
+            int "I/O channel 0 GPIO (-1 = none)"
+            range -1 48
+            default 25 if IDF_TARGET_ESP32
+            default 5 if IDF_TARGET_ESP32C3
+            default 15
+
+        config VILNIUS_IO1_GPIO
+            int "I/O channel 1 GPIO (-1 = none)"
+            range -1 48
+            default 26 if IDF_TARGET_ESP32
+            default 6 if IDF_TARGET_ESP32C3
+            default 16
+
+        config VILNIUS_IO_INPUT_PULLUP
+            bool "Pull-up on I/O channels that are inputs"
+            default n
+            help
+                Turn on the internal pull-up of an I/O channel set as an input,
+                for a switch or open collector output to ground. The CAN4VSCP
+                Vilnius has no pull-up on its I/O channels.
+
+        config VILNIUS_STATUS_LED_GPIO
+            int "Status LED GPIO (-1 = no LED)"
+            range -1 48
+            default 2 if IDF_TARGET_ESP32
+            default 7 if IDF_TARGET_ESP32C3
+            default 2
+
+        config VILNIUS_STATUS_LED_ACTIVE_HIGH
+            bool "Status LED is lit when the GPIO is high"
+            default y
+
+        config VILNIUS_INIT_BUTTON_GPIO
+            int "Init button GPIO (pressed = low)"
+            range 0 48
+            default 0 if IDF_TARGET_ESP32
+            default 9 if IDF_TARGET_ESP32C3
+            default 0
+
+        config VILNIUS_CAN_TX_GPIO
+            int "CAN TX GPIO (transceiver D)"
+            range 0 48
+            default 21 if IDF_TARGET_ESP32
+            default 21 if IDF_TARGET_ESP32C3
+            default 10
+
+        config VILNIUS_CAN_RX_GPIO
+            int "CAN RX GPIO (transceiver R)"
+            range 0 48
+            default 22 if IDF_TARGET_ESP32
+            default 20 if IDF_TARGET_ESP32C3
+            default 11
+    endmenu
+
+    menu "Wi-Fi"
+        config VILNIUS_WIFI_SSID
+            string "SSID"
+            default ""
+            help
+                Wi-Fi network to join. Set it in sdkconfig.defaults.local
+                (not committed) or with idf.py menuconfig.
+
+        config VILNIUS_WIFI_PASSWORD
+            string "Password"
+            default ""
+
+        config VILNIUS_WIFI_NICKNAME
+            hex "Nickname for CLASS1.PROTOCOL register access over Wi-Fi"
+            range 0x00 0xfe
+            default 0x10
+            help
+                A Level II node has no nickname discovery. CLASS1.PROTOCOL
+                register read/write events for this nickname are answered.
+                The nickname can be changed in the standard registers.
+    endmenu
+
+    menu "VSCP link protocol (TCP/IP)"
+        config VILNIUS_LINK_ENABLE
+            bool "Enable the VSCP link protocol server"
+            default y
+
+        config VILNIUS_LINK_PORT
+            int "Port"
+            default 9598
+            depends on VILNIUS_LINK_ENABLE
+
+        config VILNIUS_LINK_MAX_CLIENTS
+            int "Max number of clients at the same time"
+            range 1 8
+            default 3
+            depends on VILNIUS_LINK_ENABLE
+
+        config VILNIUS_LINK_USER
+            string "User"
+            default "vscp"
+            depends on VILNIUS_LINK_ENABLE
+
+        config VILNIUS_LINK_PASSWORD
+            string "Password"
+            default "secret"
+            depends on VILNIUS_LINK_ENABLE
+    endmenu
+
+    menu "UDP"
+        config VILNIUS_UDP_ENABLE
+            bool "Send and receive VSCP frames over UDP"
+            default y
+
+        config VILNIUS_UDP_PORT
+            int "Port (local and remote)"
+            default 33333
+            depends on VILNIUS_UDP_ENABLE
+
+        config VILNIUS_UDP_REMOTE_HOST
+            string "Send to (IPv4 address)"
+            default "255.255.255.255"
+            depends on VILNIUS_UDP_ENABLE
+            help
+                Events from the node are sent here. The default is the broadcast
+                address, so every host on the local network gets them.
+    endmenu
+
+    menu "Multicast"
+        config VILNIUS_MULTICAST_ENABLE
+            bool "Send and receive VSCP frames on the VSCP multicast group"
+            default y
+
+        config VILNIUS_MULTICAST_GROUP
+            string "Group"
+            default "224.0.23.158"
+            depends on VILNIUS_MULTICAST_ENABLE
+
+        config VILNIUS_MULTICAST_PORT
+            int "Port"
+            default 44444
+            depends on VILNIUS_MULTICAST_ENABLE
+
+        config VILNIUS_MULTICAST_TTL
+            int "TTL"
+            range 1 255
+            default 1
+            depends on VILNIUS_MULTICAST_ENABLE
+    endmenu
+
+    menu "MQTT"
+        config VILNIUS_MQTT_ENABLE
+            bool "Publish and receive VSCP JSON events over MQTT"
+            default n
+
+        config VILNIUS_MQTT_URI
+            string "Broker URI"
+            default "mqtt://192.168.1.9:1883"
+            depends on VILNIUS_MQTT_ENABLE
+
+        config VILNIUS_MQTT_USER
+            string "User"
+            default ""
+            depends on VILNIUS_MQTT_ENABLE
+
+        config VILNIUS_MQTT_PASSWORD
+            string "Password"
+            default ""
+            depends on VILNIUS_MQTT_ENABLE
+
+        config VILNIUS_MQTT_PUBLISH_TOPIC
+            string "Publish topic"
+            default "vscp/{guid}/{class}/{type}"
+            depends on VILNIUS_MQTT_ENABLE
+            help
+                Topic for events from the node. {guid}, {class} and {type} are
+                replaced by the node GUID (FF:FF:...) and the event class and type.
+
+        config VILNIUS_MQTT_SUBSCRIBE_TOPIC
+            string "Subscribe topic"
+            default "vscp/{guid}/in"
+            depends on VILNIUS_MQTT_ENABLE
+            help
+                Events (VSCP JSON) published here are handled by the node.
+                {guid} is replaced by the node GUID.
+    endmenu
+
+
+    menu "Time"
+        config VILNIUS_SNTP_ENABLE
+            bool "Get the time with SNTP (Wi-Fi, event timestamps)"
+            default y
+
+        config VILNIUS_SNTP_SERVER
+            string "SNTP server"
+            default "pool.ntp.org"
+            depends on VILNIUS_SNTP_ENABLE
+    endmenu
+
+endmenu
