@@ -7,6 +7,7 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- Added a GitHub Actions build (firmware and host test) and its badge in the README.
 - ESP32 firmware for the Vilnius A/D module, with selectable CAN (CAN4VSCP,
   Level I) or Wi-Fi (Level II: link protocol, UDP, multicast, MQTT) transport.
   Same register map (pages 0-2), events and decision matrix as the CAN4VSCP

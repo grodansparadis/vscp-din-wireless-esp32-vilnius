@@ -1,5 +1,7 @@
 # vscp-din-wireless-esp32-vilnius
 
+[![Build](https://github.com/grodansparadis/vscp-din-wireless-esp32-vilnius/actions/workflows/build.yml/badge.svg)](https://github.com/grodansparadis/vscp-din-wireless-esp32-vilnius/actions/workflows/build.yml)
+
 Version 2 of the Vilnius A/D module: the [CAN4VSCP Vilnius](https://github.com/grodansparadis/can4vscp-vilnius) on an ESP32-S3, with CAN **or** Wi-Fi.
 
 Vilnius has four A/D channels for 0-5 V (0-10 V on the A input) and two digital I/O channels that can be inputs or outputs. The A/D channels are reported periodically as A/D values, or as measurements in any unit (k × voltage + m, as a float), have low and high alarms with hysteresis, and keep their lowest and highest values. The I/O inputs send On/Off or TurnOn/TurnOff events; the outputs are set by a register or by other nodes' events through the decision matrix (SET, CLR, TOGGLE, STATUS, STATUSALL). It has the same registers, events and decision matrix as the CAN4VSCP Vilnius.
