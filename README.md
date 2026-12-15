@@ -38,3 +38,10 @@ Part of the [VSCP Project](https://www.vscp.org).
 
 Copyright 2015-2026 (C) Åke Hedman, [Grodans Paradis AB](https://www.grodansparadis.com).
 Licensed under the MIT License. See the LICENSE file.
+
+## Manual as PDF
+
+The whole manual is available as a PDF:
+[vscp-din-wireless-esp32-vilnius.pdf](https://github.com/grodansparadis/vscp-din-wireless-esp32-vilnius/releases/download/docs-latest/vscp-din-wireless-esp32-vilnius.pdf) (latest, made from the docs on main).
+Every release includes the PDF manual of its own version, made by the
+**PDF manual** workflow; see [docs/tools/README.md](docs/tools/README.md).
