@@ -7,6 +7,7 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- Docs: link to the documentation at the top of the README
 - Added a GitHub Actions build (firmware and host test) and its badge in the README.
 - ESP32 firmware for the Vilnius A/D module, with selectable CAN (CAN4VSCP,
   Level I) or Wi-Fi (Level II: link protocol, UDP, multicast, MQTT) transport.
