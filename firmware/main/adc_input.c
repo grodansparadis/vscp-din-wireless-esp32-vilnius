@@ -12,7 +12,7 @@
   This file is part of the VSCP (https://www.vscp.org)
 
   The MIT License (MIT)
-  Copyright (C) 2026 Ake Hedman, the VSCP project <info@vscp.org>
+  Copyright (C) 2026-2027 Ake Hedman, the VSCP project <info@vscp.org>
 */
 
 #include <esp_adc/adc_cali.h>

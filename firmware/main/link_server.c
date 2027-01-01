@@ -11,7 +11,7 @@
   This file is part of the VSCP (https://www.vscp.org)
 
   The MIT License (MIT)
-  Copyright (C) 2026 Ake Hedman, the VSCP project <info@vscp.org>
+  Copyright (C) 2026-2027 Ake Hedman, the VSCP project <info@vscp.org>
 */
 
 #include <errno.h>
@@ -47,7 +47,7 @@ static const char *TAG = "link";
 
 #define LINK_WELCOME                                                                                                   \
   "Welcome to the VSCP Vilnius A/D module (ESP32)\r\n"                                                               \
-  "Copyright (C) 2026 Ake Hedman, the VSCP project, https://www.vscp.org\r\n"                                         \
+  "Copyright (C) 2026-2027 Ake Hedman, the VSCP project, https://www.vscp.org\r\n"                                         \
   "+OK\r\n"
 
 #define LINK_MSG_MAX_CLIENTS "-OK - Max number of clients reached. Disconnecting.\r\n"

@@ -38,7 +38,7 @@ To view the manual locally: `npx docsify-cli serve docs`.
 
 Part of the [VSCP Project](https://www.vscp.org).
 
-Copyright 2015-2026 (C) Åke Hedman, [Grodans Paradis AB](https://www.grodansparadis.com).
+Copyright 2015-2027 (C) Åke Hedman, [Grodans Paradis AB](https://www.grodansparadis.com).
 Licensed under the MIT License. See the LICENSE file.
 
 ## Manual as PDF
